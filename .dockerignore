@@ -1,1 +1,24 @@
+# Dependencies
 node_modules/
+
+# VCS, CI and editor metadata
+.git
+.gitignore
+.github
+.idea
+.vscode
+
+# Local environment files (may contain secrets)
+.env*
+
+# Docs and licensing
+*.md
+LICENSE
+
+# Development-only files (not used at runtime)
+tsconfig.json
+**/*.test.ts
+
+# Docker build files
+Dockerfile
+.dockerignore
