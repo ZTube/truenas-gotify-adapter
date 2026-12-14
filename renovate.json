@@ -1,18 +1,32 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "configMigration": true,
+  "dependencyDashboard": true,
+  "labels": ["dependencies"],
+  "automerge": false,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "rebaseWhen": "behind-base-branch",
   "packageRules": [
     {
+      "description": "Automatically merge non-major Alpine updates",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["alpine"],
-      "updateTypes": ["patch", "minor"],
-      "automerge": true,
-      "automergeType": "pr"
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
     },
     {
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["alpine"],
-      "updateTypes": ["major"],
+      "description": "Automatically merge non-major GitHub Actions updates",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-tags"],
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
+    },
+    {
+      "description": "Require manual review for major updates",
+      "matchUpdateTypes": ["major"],
       "automerge": false
     }
   ]
